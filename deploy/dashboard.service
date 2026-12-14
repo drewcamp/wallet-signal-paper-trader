@@ -1,0 +1,12 @@
+[Unit]
+Description=Paper trader dashboard (localhost only; reach it over an SSH tunnel)
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/paper-trader
+ExecStart=/opt/paper-trader/.venv/bin/streamlit run dashboard/app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true
+Restart=always
+User=trader
+
+[Install]
+WantedBy=multi-user.target
