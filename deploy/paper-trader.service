@@ -1,0 +1,13 @@
+[Unit]
+Description=Wallet signal paper trader
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/paper-trader
+ExecStart=/opt/paper-trader/.venv/bin/python -m paper_trader run
+Restart=always
+RestartSec=10
+User=trader
+
+[Install]
+WantedBy=multi-user.target

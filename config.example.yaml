@@ -1,0 +1,61 @@
+# Copy to config.yaml and edit. Secrets go in .env, not here.
+
+rpc:
+  http_url: "https://mainnet.helius-rpc.com/?api-key=${HELIUS_API_KEY}"
+  ws_url: "wss://mainnet.helius-rpc.com/?api-key=${HELIUS_API_KEY}"
+  max_rps: 8                  # Helius free tier allows 10
+  poll_fallback_seconds: 120  # safety-net poll in case the websocket misses something
+
+# 10 to 20 wallets you've vetted with the due-diligence checklist.
+# `group`: put wallets you KNOW belong to the same person in the same group so they count as one vote.
+wallets:
+  # - address: "PASTE_WALLET_ADDRESS"
+  #   label: "nickname"
+  # - address: "ANOTHER_WALLET"
+  #   label: "alt of nickname"
+  #   group: "nickname"
+
+confluence:
+  min_wallets: 2        # independent wallets needed for a signal
+  window_minutes: 30
+  min_buy_sol: 0.05     # ignore dust buys
+  pump_only: true       # only pump.fun curve / PumpSwap coins
+
+filters:
+  max_top10_pct: 30
+  max_dev_pct: 5
+  bundle_fail_wallets: 4
+  bundle_fail_pct: 10
+  bundle_slots: 2
+  min_liquidity_sol: 5
+  rugcheck: true
+  rugcheck_fail_levels: ["danger"]
+  unknown_fails: false   # true = a check that couldn't run counts as a fail
+  funding_lookback_pages: 10
+
+paper:
+  size_sol: 0.1
+  delays_seconds: [2, 10, 30]
+  curve_fee_bps: 125      # pump.fun bonding curve, per side
+  pool_fee_bps: 125       # PumpSwap for freshly graduated coins
+  bot_fee_bps: 100        # your trading bot's fee (Axiom etc). Check the current rate.
+  priority_fee_sol: 0.002 # per transaction
+  price_poll_seconds: 5
+  take_profit_pct: 100
+  stop_loss_pct: 40
+  time_stop_minutes: 60
+  max_hold_minutes: 1440
+  entry_give_up_seconds: 120
+  strategies: ["mirror", "tp_sl", "time_stop"]
+
+telegram:
+  bot_token: "${TELEGRAM_BOT_TOKEN}"
+  chat_id: "${TELEGRAM_CHAT_ID}"
+  alert_wallet_trades: true
+  daily_report_hour_utc: 13   # 8 AM US Eastern
+
+report:
+  headline_delay: 10
+  headline_strategy: "tp_sl"
+
+database: "data/paper.db"
